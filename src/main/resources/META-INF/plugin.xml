@@ -1,0 +1,19 @@
+<idea-plugin>
+    <id>com.byxd.finishidewithoutwelcome</id>
+    <name>Finish IDE Without Welcome</name>
+    <version>@pluginVersion@</version>
+    <vendor>Byxd</vendor>
+    <description>Quits this Android Studio instance on macOS when closing the last project would show the Welcome screen.</description>
+    <idea-version since-build="261" until-build="261.*"/>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.androidstudio</depends>
+
+    <applicationListeners>
+        <listener class="com.byxd.finishidewithoutwelcome.FinishIdeWithoutWelcome$ProjectListener"
+                  topic="com.intellij.openapi.project.ProjectManagerListener"/>
+    </applicationListeners>
+    <extensions defaultExtensionNs="com.intellij">
+        <noProjectStateHandler implementation="com.byxd.finishidewithoutwelcome.FinishIdeWithoutWelcome"
+                               order="first"/>
+    </extensions>
+</idea-plugin>
